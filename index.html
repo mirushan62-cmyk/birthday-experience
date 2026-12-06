@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naima's Birthday Experience ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff8fbd;
+    --blue: #8acbff;
+    --white: #ffffff;
+    --purple: #a78bfa;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#d9f0ff,#ffe0ef,#e7e3ff);
+    color: #51416c;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear infinite;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: fade .7s ease;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-size: clamp(38px,10vw,65px);
+    color: #f052a0;
+    text-shadow: 0 3px 15px #ffffff;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #668fd4;
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin: 12px 0 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 20px;
+    margin: 12px auto;
+    border-radius: 25px;
+    background: rgba(255,255,255,.78);
+    border: 2px solid white;
+    box-shadow: 0 10px 35px #9dbce544;
+    backdrop-filter: blur(12px);
+}
+
+.main-btn {
+    background: linear-gradient(120deg,#ff80b5,#83c9ff);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 6px 20px #ec8dbb66;
+    margin: 12px;
+    transition: .3s;
+}
+
+.main-btn:active {
+    transform: scale(.94);
+}
+
+.small-btn {
+    background: white;
+    color: #e65c9b;
+    border: 1px solid #ffacd0;
+    padding: 10px 18px;
+    border-radius: 25px;
+    margin: 5px;
+}
+
+/* WELCOME */
+
+.envelope {
+    font-size: 100px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {transform: translateY(-12px);}
+}
+
+/* BALLOONS */
+
+.balloon {
+    display: inline-block;
+    font-size: 40px;
+    animation: sway 3s infinite ease-in-out;
+}
+
+@keyframes sway {
+    50% {transform: translateY(-15px) rotate(8deg);}
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.time-box {
+    background: white;
+    padding: 14px 10px;
+    border-radius: 15px;
+    min-width: 68px;
+    box-shadow: 0 5px 15px #a5caff55;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 27px;
+    color: #ed65a7;
+}
+
+.time-box span {
+    font-size: 12px;
+}
+
+/* CAKE */
+
+.cake {
+    font-size: 115px;
+    margin: 15px;
+    animation: bounce 2s infinite;
+}
+
+.wishes-grid, .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 440px;
+    margin: 15px auto;
+}
+
+.wish, .gift {
+    background: white;
+    border: 2px solid #ffd0e5;
+    padding: 17px 10px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #b3d9ff55;
+}
+
+.wish {
+    font-size: 15px;
+    min-height: 85px;
+}
+
+.gift {
+    font-size: 40px;
+    min-height: 105px;
+    transition: .3s;
+}
+
+.gift:active {
+    transform: scale(.9);
+}
+
+.gift p {
+    font-size: 13px;
+}
+
+/* LETTER */
+
+.letter {
+    background: #fffaf1;
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: left;
+    line-height: 2;
+    box-shadow: 0 8px 25px #e5b7c866;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    max-width: 440px;
+    width: 100%;
+    margin: 15px auto;
+}
+
+.photo {
+    height: 145px;
+    border-radius: 17px;
+    background: linear-gradient(145deg,#ffc6df,#a9d9ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px #9cbbe855;
+}
+
+/* GARDEN */
+
+.garden {
+    font-size: 45px;
+    line-height: 2;
+    animation: sway 3s infinite;
+}
+
+/* FOOTER */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+#message {
+    margin: 15px auto;
+    max-width: 400px;
+    font-size: 18px;
+    color: #d94f97;
+    min-height: 35px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@media(max-width:380px) {
+    .wishes-grid,.gifts-grid {
+        gap: 8px;
+    }
+
+    .card {
+        padding: 20px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<canvas id="confetti"></canvas>
+
+<!-- 1. WELCOME -->
+
+<section class="screen active" id="welcome">
+
+    <div class="envelope">💌</div>
+
+    <p>Someone has prepared<br>
+    something special for you...</p>
+
+    <div style="font-size:65px;margin:20px;">🌸</div>
+
+    <h2>A little surprise awaits</h2>
+
+    <button class="main-btn" onclick="showScreen('home')">
+        OPEN ♡
+    </button>
+
+</section>
+
+<!-- 2. HOME -->
+
+<section class="screen" id="home">
+
+    <div>
+        <span class="balloon">🎈</span>
+        <span class="balloon">🩷</span>
+        <span class="balloon">🎈</span>
+    </div>
+
+    <p>Today is all about celebrating someone special</p>
+
+    <h1>Happy Birthday<br>Naima ♡</h1>
+
+    <div style="font-size:55px;">🌷🦋🌷</div>
+
+    <p class="subtitle">
+        You deserve all the happiness<br>
+        this beautiful world can offer.
+    </p>
+
+    <button class="main-btn" onclick="showScreen('countdown')">
+        Explore Your Birthday World →
+    </button>
+
+</section>
+
+<!-- 3. COUNTDOWN -->
+
+<section class="screen" id="countdown">
+
+    <div style="font-size:60px;">⏳</div>
+
+    <h2>Birthday Countdown</h2>
+
+    <div class="card">
+
+        <div class="countdown">
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Days</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Hours</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Minutes</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Seconds</span>
+            </div>
+        </div>
+
+        <p>Until December 23 ♡</p>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen('cake')">
+        Next Surprise →
+    </button>
+
+</section>
+
+<!-- 4. CAKE -->
+
+<section class="screen" id="cake">
+
+    <h2>Make a Birthday Wish!</h2>
+
+    <div class="cake" id="cakeEmoji">🎂</div>
+
+    <p>Close your eyes and make a wish.</p>
+
+    <button class="main-btn" onclick="blowCandles()">
+        Blow the Candles ✨
+    </button>
+
+    <div id="cakeMessage"></div>
+
+    <button class="small-btn" onclick="showScreen('wishes')">
+        Continue →
+    </button>
+
+</section>
+
+<!-- 5. WISHES -->
+
+<section class="screen" id="wishes">
+
+    <h2>10 Birthday Wishes 💗</h2>
+
+    <p>Ten little wishes for your special day.</p>
+
+    <div class="wishes-grid">
+
+        <div class="wish">🌸 Stay happy always</div>
+        <div class="wish">💗 You deserve the world</div>
+        <div class="wish">✨ Dream big</div>
+        <div class="wish">🦋 Keep smiling</div>
+        <div class="wish">🌷 Be yourself</div>
+        <div class="wish">💎 You're special</div>
+        <div class="wish">☀️ Shine every day</div>
+        <div class="wish">🎀 Lots of happiness</div>
+        <div class="wish">🌈 May your dreams come true</div>
+        <div class="wish">🎂 Enjoy your birthday!</div>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen('gifts')">
+        Open Your Gifts →
+    </button>
+
+</section>
+
+<!-- 6. GIFTS -->
+
+<section class="screen" id="gifts">
+
+    <h2>Mystery Gift Boxes 🎁</h2>
+
+    <p>Tap each box to discover a surprise!</p>
+
+    <div class="gifts-grid">
+
+        <button class="gift" onclick="openGift(this,0)">🎁</button>
+        <button class="gift" onclick="openGift(this,1)">🎁</button>
+        <button class="gift" onclick="openGift(this,2)">🎁</button>
+        <button class="gift" onclick="openGift(this,3)">🎁</button>
+        <button class="gift" onclick="openGift(this,4)">🎁</button>
+        <button class="gift" onclick="openGift(this,5)">🎁</button>
+
+    </div>
+
+    <div id="giftMessage"></div>
+
+    <button class="main-btn" onclick="showScreen('letter')">
+        Next Surprise →
+    </button>
+
+</section>
+
+<!-- 7. LETTER -->
+
+<section class="screen" id="letter">
+
+    <div style="font-size:55px;">💌</div>
+
+    <h2>A Special Letter</h2>
+
+    <div class="card">
+
+        <div class="letter">
+
+            <h3 style="color:#e65c9b;">Dear Naima ♡</h3>
+
+            <br>
+
+            Happy Birthday!
+
+            <br><br>
+
+            I hope your special day is filled with beautiful
+            moments, happiness, laughter and wonderful surprises.
+
+            <br><br>
+
+            May this new chapter of your life bring you
+            success, peace, new opportunities and countless
+            reasons to smile.
+
+            <br><br>
+
+            Never stop believing in yourself.
+            Keep chasing your dreams and always remember
+            how special you are.
+
+            <br><br>
+
+            Wishing you a beautiful year ahead!
+
+            <br><br>
+
+            With love ♡
+
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen('gallery')">
+        Continue →
+    </button>
+
+</section>
+
+<!-- 8. GALLERY -->
+
+<section class="screen" id="gallery">
+
+    <h2>Surprise Gallery 📸</h2>
+
+    <p>A little collection of beautiful moments.</p>
+
+    <div class="gallery">
+
+        <div class="photo">🌸</div>
+        <div class="photo">🦋</div>
+        <div class="photo">🌷</div>
+        <div class="photo">💗</div>
+
+    </div>
+
+    <p>You can add your favourite photos here later.</p>
+
+    <button class="main-btn" onclick="showScreen('garden')">
+        Visit Butterfly Garden →
+    </button>
+
+</section>
+
+<!-- 9. BUTTERFLY GARDEN -->
+
+<section class="screen" id="garden">
+
+    <h2>Butterfly Garden 🦋</h2>
+
+    <div class="card">
+
+        <div class="garden">
+            🌸 🦋 🌷<br>
+            🦋 🌼 🦋<br>
+            🌷 💗 🌸
+        </div>
+
+        <p>A little garden filled with happiness.</p>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen('final')">
+        One Last Surprise →
+    </button>
+
+</section>
+
+<!-- 10. FINAL SURPRISE -->
+
+<section class="screen" id="final">
+
+    <div style="font-size:85px;">🎁</div>
+
+    <h2>Naima, one last surprise awaits...</h2>
+
+    <button class="main-btn" onclick="celebrate()">
+        REVEAL THE SURPRISE ♡
+    </button>
+
+    <div id="finalMessage"></div>
+
+</section>
+
+<!-- 11. END -->
+
+<section class="screen" id="end">
+
+    <div style="font-size:70px;">🎆</div>
+
+    <h1>Happy Birthday<br>Naima! ♡</h1>
+
+    <div style="font-size:55px;">🎈🌸🦋🎀</div>
+
+    <div class="card">
+
+        <p>
+            May all your dreams come true.<br>
+            May happiness always find you.<br>
+            Keep shining and smiling! 💗
+        </p>
+
+        <br>
+
+        <h2>With love ♡</h2>
+
+        <p>Miru Shan</p>
+
+    </div>
+
+    <button class="main-btn" onclick="showScreen('welcome')">
+        Restart Experience ↻
+    </button>
+
+</section>
+
+<script>
+
+// FLOATING DECORATIONS
+
+const particleContainer = document.getElementById("particles");
+
+const decorations = ["💗","🩷","🦋","🌸","✨","🎀","🤍"];
+
+for(let i=0;i<24;i++){
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.innerHTML =
+        decorations[Math.floor(Math.random()*decorations.length)];
+
+    particle.style.left = Math.random()*100+"%";
+    particle.style.animationDuration = (7+Math.random()*10)+"s";
+    particle.style.animationDelay = Math.random()*8+"s";
+    particle.style.fontSize = (15+Math.random()*20)+"px";
+
+    particleContainer.appendChild(particle);
+}
+
+
+// SCREEN NAVIGATION
+
+function showScreen(id){
+
+    document.querySelectorAll(".screen").forEach(screen=>{
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+// COUNTDOWN
+
+function updateCountdown(){
+
+    const target = new Date("December 23, 2026 00:00:00").getTime();
+
+    const now = new Date().getTime();
+
+    const distance = target-now;
+
+    if(distance <= 0){
+
+        ["days","hours","minutes","seconds"].forEach(id=>{
+            document.getElementById(id).innerText="00";
+        });
+
+        return;
+    }
+
+    document.getElementById("days").innerText =
+        Math.floor(distance/(1000*60*60*24));
+
+    document.getElementById("hours").innerText =
+        Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+    document.getElementById("minutes").innerText =
+        Math.floor((distance%(1000*60*60))/(1000*60));
+
+    document.getElementById("seconds").innerText =
+        Math.floor((distance%(1000*60))/1000);
+
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+
+// CAKE
+
+function blowCandles(){
+
+    document.getElementById("cakeEmoji").innerText="🎂";
+
+    document.getElementById("cakeMessage").innerHTML=
+        "<h2>✨ Wish Made! ✨</h2><p>May all your dreams come true! 💗</p>";
+
+    launchConfetti();
+
+}
+
+
+// GIFTS
+
+const giftMessages=[
+
+    "🌸 A garden full of beautiful flowers!",
+
+    "💗 A thousand reasons to smile!",
+
+    "🦋 May your dreams take flight!",
+
+    "✨ A year full of wonderful opportunities!",
+
+    "🎀 Endless happiness and love!",
+
+    "🌈 A beautiful future awaits you!"
+
+];
+
+function openGift(button,index){
+
+    button.innerText="💝";
+
+    document.getElementById("giftMessage").innerHTML=
+        "<div class='card'>"+giftMessages[index]+"</div>";
+
+}
+
+
+// CONFETTI
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+let pieces=[];
+
+function resizeCanvas(){
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+function launchConfetti(){
+
+    pieces=[];
+
+    for(let i=0;i<140;i++){
+
+        pieces.push({
+
+            x:Math.random()*canvas.width,
+            y:-Math.random()*canvas.height,
+            size:Math.random()*7+3,
+            speed:Math.random()*4+2,
+            color:["#ff82bd","#8acbff","#ffffff","#c9a8ff"][Math.floor(Math.random()*4)]
+
+        });
+
+    }
+
+    animateConfetti();
+
+}
+
+function animateConfetti(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+
+        ctx.fillStyle=p.color;
+
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+
+        p.y+=p.speed;
+
+        p.x+=Math.sin(p.y/20);
+
+    });
+
+    pieces=pieces.filter(p=>p.y<canvas.height);
+
+    if(pieces.length>0){
+
+        requestAnimationFrame(animateConfetti);
+
+    }
+
+}
+
+
+// FINAL SURPRISE
+
+function celebrate(){
+
+    launchConfetti();
+
+    document.getElementById("finalMessage").innerHTML=
+
+        "<div class='card'>"+
+        "<h1>Happy Birthday Naima! 💗</h1>"+
+        "<p>You are truly special. May your life always be filled with happiness, beautiful moments and success. 🦋</p>"+
+        "</div>"+
+        "<button class='main-btn' onclick=\"showScreen('end')\">Continue ♡</button>";
+
+}
+
+</script>
+
+</body>
+</html>
